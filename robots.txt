@@ -1,0 +1,20 @@
+# 짙음 아카이브 — robots.txt
+User-agent: *
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+Sitemap: https://nz68z7p8pm-droid.github.io/ziteum-archive/sitemap.xml
