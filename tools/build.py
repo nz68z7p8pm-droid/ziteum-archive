@@ -236,10 +236,11 @@ def build_index(posts):
        검색엔진 소유 확인 메타태그 자리 (Google Search Console · Bing · Naver)
        인증 코드를 받으면 아래 주석을 풀고 content 값만 바꿔 한 줄씩 추가한 뒤
        `python3 tools/build.py`를 다시 실행하세요. (index.html만 직접 고쳐도 됩니다)
-  <meta name="google-site-verification" content="GOOGLE_SEARCH_CONSOLE_인증코드">
+       [적용됨] Google Search Console (2026-12-28)
   <meta name="msvalidate.01" content="BING_WEBMASTER_인증코드">
   <meta name="naver-site-verification" content="NAVER_SEARCH_ADVISOR_인증코드">
        ══════════════════════════════════════════════════════════════════ -->
+  <meta name="google-site-verification" content="-6PTJTxZvxrn6MzTmyFhifqwF4Mxbca2bQdKiCdEJCI" />
 
   <link rel="canonical" href="{SITE_URL}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
