@@ -64,6 +64,10 @@
 <meta name="naver-site-verification" content="실제 인증 코드">
 ```
 
+## IndexNow 키 파일
+
+`2ae1ccb33e5a114b609edcd29150573a.txt` 는 IndexNow(Bing·Naver·Yandex·Seznam 등) 소유 확인용 키 파일입니다. 내용은 키 한 줄이며, `tools/build.py`는 이 파일을 건드리지 않습니다(재빌드해도 유지). 키 파일은 사이트 루트(`/ziteum-archive/`) 아래 URL에만 유효하므로 경로를 옮기지 마세요.
+
 ## 개인정보 원칙
 
 이 공개 페이지에는 공개 활동명(**글내음**)과 공개 블로그 주소만 씁니다.
