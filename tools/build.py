@@ -31,12 +31,12 @@ BLOG_NAME = "짙음, 삶을 채우는 기록"
 AUTHOR = "글내음"
 
 META_DESCRIPTION = (
-    "네이버 블로그 「짙음, 삶을 채우는 기록」의 글 50편을 재테크·생활금융, 생활팁, "
+    "네이버 블로그 「짙음, 삶을 채우는 기록」의 글 {n}편을 재테크·생활금융, 생활팁, "
     "교육·인사이트, 문학·서평으로 나눠 정리한 목차와 짧은 요약 허브. 연말정산·대출·보험·세금 "
     "계산부터 여행·입시 정보까지 원문 링크로 바로 이어집니다."
 )
 OG_DESCRIPTION = (
-    "재테크·생활금융·생활팁·교육·서평 — 짙음의 글 50편을 한눈에 보는 목차와 짧은 요약. "
+    "재테크·생활금융·생활팁·교육·서평 — 짙음의 글 {n}편을 한눈에 보는 목차와 짧은 요약. "
     "각 글은 원문 블로그로 바로 연결됩니다."
 )
 HERO_LEAD = (
@@ -153,6 +153,7 @@ def render_keywords():
 
 
 def build_jsonld(posts, lastmod):
+    meta_description = META_DESCRIPTION.format(n=len(posts))
     item_list = [
         {
             "@type": "ListItem",
@@ -171,7 +172,7 @@ def build_jsonld(posts, lastmod):
                 "url": SITE_URL,
                 "name": SITE_NAME,
                 "alternateName": "짙음 글 목차·요약 허브",
-                "description": META_DESCRIPTION,
+                "description": meta_description,
                 "inLanguage": "ko-KR",
                 "publisher": {"@type": "Person", "name": AUTHOR, "url": BLOG_URL},
                 "about": {"@id": SITE_URL + "#blog"},
@@ -181,7 +182,7 @@ def build_jsonld(posts, lastmod):
                 "@id": SITE_URL + "#blog",
                 "name": BLOG_NAME + " — 글 목차·요약",
                 "url": SITE_URL,
-                "description": META_DESCRIPTION,
+                "description": meta_description,
                 "inLanguage": "ko-KR",
                 "author": {"@type": "Person", "name": AUTHOR, "url": BLOG_URL},
                 "publisher": {"@type": "Person", "name": AUTHOR, "url": BLOG_URL},
@@ -209,6 +210,8 @@ def build_index(posts):
     last_date = max(p["date"] for p in posts)
     lastmod = last_date
     last_dot = last_date.replace("-", ".")
+    meta_description = META_DESCRIPTION.format(n=len(posts))
+    og_description = OG_DESCRIPTION.format(n=len(posts))
     counts = {c["key"]: sum(1 for p in posts if p["cat"] == c["key"]) for c in CATS}
     chips = f'<button type="button" class="chip" data-cat="all" aria-pressed="true">전체 <span class="n">{len(posts)}</span></button>'
     for c in CATS:
@@ -226,7 +229,7 @@ def build_index(posts):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>짙음 아카이브 | 재테크·생활금융·생활팁·교육 글 목차와 요약</title>
-  <meta name="description" content="{esc(META_DESCRIPTION)}">
+  <meta name="description" content="{esc(meta_description)}">
   <meta name="author" content="{esc(AUTHOR)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f6f1e7">
@@ -257,7 +260,7 @@ def build_index(posts):
   <meta property="og:site_name" content="{esc(SITE_NAME)}">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="짙음 아카이브 — 글 목차·요약 허브">
-  <meta property="og:description" content="{esc(OG_DESCRIPTION)}">
+  <meta property="og:description" content="{esc(og_description)}">
   <meta property="og:url" content="{SITE_URL}">
   <meta property="og:image" content="{SITE_URL}og-cover.png">
   <meta property="og:image:width" content="1200">
@@ -267,7 +270,7 @@ def build_index(posts):
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="짙음 아카이브 — 글 목차·요약 허브">
-  <meta name="twitter:description" content="{esc(OG_DESCRIPTION)}">
+  <meta name="twitter:description" content="{esc(og_description)}">
   <meta name="twitter:image" content="{SITE_URL}og-cover.png">
 
   <script type="application/ld+json">
