@@ -83,6 +83,64 @@ KEYWORDS = [
     ("주담대 금리", "주담대"),
 ]
 
+# 추천 시리즈 (2026-12-29 신설) — 같은 주제의 글을 묶어 허브 안에서 이어 읽게 하는 링크 블록.
+# items의 각 항목은 (글 id, 제목 덮어쓰기 또는 None, 날짜 덮어쓰기 또는 None).
+# posts.json에 없는 오래된 글(예: 39번째 글)은 제목·날짜를 직접 적는다.
+SERIES = [
+    {
+        "key": "hiroshima-pass",
+        "num": "01",
+        "title": "히로시마 여행 교통·패스",
+        "desc": "구루링패스와 히로덴 1일권, 이코카·스이카까지 — 히로시마 여행의 교통비를 먼저 정리한 묶음.",
+        "items": [
+            ("224535434976", None, None),
+            ("224533428826", None, None),
+            ("224532462586", None, None),
+            ("224528863978", None, None),
+            ("224522441125", None, None),
+            ("224513379792", "히로시마 구루링 패스 사이트 오류 '정비 중' 해결 방법 3가지 (VPN·현지망·대체 패스)", "2026-12-12"),
+        ],
+    },
+    {
+        "key": "year-end-tax",
+        "num": "02",
+        "title": "2027 연말정산·세금",
+        "desc": "연말정산 5단계부터 맞벌이 공제 배분, 프리랜서 원천징수 2.2%까지 숫자로 비교한 세금 묶음.",
+        "items": [
+            ("224520035313", None, None),
+            ("224521164619", None, None),
+            ("224523539336", None, None),
+            ("224534859167", None, None),
+            ("224532174594", None, None),
+        ],
+    },
+    {
+        "key": "jan-2027-changes",
+        "num": "03",
+        "title": "2027년 1월 제도·보험료",
+        "desc": "1월부터 바뀌는 제도와 4대보험료·실손보험료·대출 조건을 한 번에 확인하는 묶음.",
+        "items": [
+            ("224528294499", None, None),
+            ("224527391543", None, None),
+            ("224526808449", None, None),
+            ("224524067731", None, None),
+            ("224520658087", None, None),
+        ],
+    },
+    {
+        "key": "japan-trip-prep",
+        "num": "04",
+        "title": "일본 여행 준비 실전",
+        "desc": "삿포로 겨울 여행, 면세 환급, 엔화 환전, 가고시마 신칸센 할인 — 떠나기 전에 챙기는 일본 여행 묶음.",
+        "items": [
+            ("224526863116", None, None),
+            ("224520676601", None, None),
+            ("224517614420", None, None),
+            ("224515640061", None, None),
+        ],
+    },
+]
+
 
 def esc(text):
     return html.escape(text, quote=True)
@@ -150,6 +208,48 @@ def render_keywords():
         for label, q in KEYWORDS
     )
     return f'      <strong>많이 찾는 주제</strong>\n      {items}'
+
+
+def render_series(posts):
+    by_id = {p["id"]: p for p in posts}
+    cards = []
+    for s in SERIES:
+        rows = []
+        for item in s["items"]:
+            pid, title_override, date_override = item
+            post = by_id.get(pid)
+            title = title_override or (post["title"] if post else None)
+            date = date_override or (post["date"] if post else "")
+            if not title:
+                continue
+            url = f"{BLOG_URL}/{pid}"
+            time_html = ""
+            if date:
+                time_html = f'<time datetime="{esc(date)}">{esc(date[5:].replace("-", "."))}</time>'
+            rows.append(
+                f'              <li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(title)}</a>{time_html}</li>'
+            )
+        if not rows:
+            continue
+        cards.append(
+            f"""        <article class="series-card" id="series-{esc(s['key'])}">
+          <h3><span class="series-num" aria-hidden="true">{esc(s['num'])}</span>{esc(s['title'])}</h3>
+          <p class="series-desc">{esc(s['desc'])}</p>
+          <ol class="series-links">
+{chr(10).join(rows)}
+          </ol>
+        </article>"""
+        )
+    return f"""    <section class="series" id="series" aria-labelledby="series-title">
+      <header class="series-head">
+        <p class="eyebrow">추천 시리즈</p>
+        <h2 id="series-title">이어서 읽는 글 묶음</h2>
+        <p class="series-lead">같은 주제의 글을 시리즈별로 모았습니다. 묶음 안의 글은 원문 블로그로 바로 이어집니다.</p>
+      </header>
+      <div class="series-grid">
+{chr(10).join(cards)}
+      </div>
+    </section>"""
 
 
 def build_jsonld(posts, lastmod):
@@ -290,6 +390,7 @@ def build_index(posts):
         </span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#series">추천 시리즈</a>
         <a href="#topics">주제별 목차</a>
         <a href="#about">소개</a>
         <a class="nav-out" href="{BLOG_URL}" target="_blank" rel="noopener">원문 블로그 ↗</a>
@@ -335,6 +436,8 @@ def build_index(posts):
   </div>
 
   <main id="topics" class="wrap">
+{render_series(posts)}
+
 {render_topics(posts)}
 
     <div class="empty" id="empty" hidden>
