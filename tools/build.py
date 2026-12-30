@@ -25,6 +25,8 @@ ROOT = os.path.dirname(HERE)
 
 SITE_URL = "https://nz68z7p8pm-droid.github.io/ziteum-archive/"
 BLOG_URL = "https://blog.naver.com/ziteum-"
+# 글 원문 링크는 모바일 URL로 통일(2026-12-30 정책: PC 글 URL은 noindex, 모바일만 index·follow).
+POST_URL_BASE = "https://m.blog.naver.com/ziteum-"
 RSS_URL = "https://rss.blog.naver.com/ziteum-.xml"
 SITE_NAME = "짙음 아카이브"
 BLOG_NAME = "짙음, 삶을 채우는 기록"
@@ -222,7 +224,7 @@ def render_series(posts):
             date = date_override or (post["date"] if post else "")
             if not title:
                 continue
-            url = f"{BLOG_URL}/{pid}"
+            url = f"{POST_URL_BASE}/{pid}"
             time_html = ""
             if date:
                 time_html = f'<time datetime="{esc(date)}">{esc(date[5:].replace("-", "."))}</time>'

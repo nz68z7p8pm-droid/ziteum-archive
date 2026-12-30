@@ -5,7 +5,8 @@
 
 - 라이브 주소: <https://nz68z7p8pm-droid.github.io/ziteum-archive/>
 - 주제: 재테크·생활금융 / 생활팁·이모저모 / 교육·인사이트 / 문학·서평
-- 수록: 최근 발행 글 56편 (최신순, 원문 복사 없이 새로 쓴 2문장 요약) + 추천 시리즈 묶음 4개(§추천 시리즈)
+- 수록: 최근 발행 글 59편 (최신순, 원문 복사 없이 새로 쓴 2문장 요약) + 추천 시리즈 묶음 4개(§추천 시리즈)
+- 원문 링크: 글·시리즈의 모든 원문 링크는 모바일 URL(`https://m.blog.naver.com/ziteum-/<logNo>`)을 씁니다(PC 글 URL은 `noindex`, 모바일만 `index·follow`). 블로그 홈 링크만 `https://blog.naver.com/ziteum-`.
 - 디자인: 웜 에디토리얼 톤, 모바일 반응형, 외부 JS 라이브러리 없음
 
 ## 폴더 구성
@@ -35,7 +36,7 @@
      "cat": "finance",
      "date": "2026-12-27",
      "time": "13:38",
-     "url": "https://blog.naver.com/ziteum-/224532462586",
+     "url": "https://m.blog.naver.com/ziteum-/224532462586",
      "summary": "원문을 그대로 옮기지 않은 1~2문장 요약.",
      "tags": ["키워드1", "키워드2", "키워드3"]
    }
